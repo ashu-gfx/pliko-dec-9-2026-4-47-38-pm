@@ -1,0 +1,6 @@
+{
+  "name": "Pliko",
+  "description": "Pliko — Fold Bike Line-up Configurator",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

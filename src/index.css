@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root {
+  --stage-bg: #EFF1F4;
+  --ink: #0E1426;
+  --cobalt: #3A5EB8;
+  --cobalt-hi: #4C72D0;
+  --plus: #6E97EC;
+  --tint: #D2DAEC;
+  --on: #F2F5FD;
+  --accent: #3A5EB8;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  color: var(--ink);
+  font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pliko-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.font-serif-italic {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panel & color-morphing surfaces */
+.pliko-panel {
+  background-color: var(--cobalt);
+  transition: background-color 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+  will-change: left, top, width, height, border-radius, opacity, transform;
+}
+
+.pliko-watermark {
+  color: var(--cobalt-hi);
+  transition: color 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.pliko-watermark-open {
+  color: color-mix(in srgb, var(--on) 9%, transparent);
+}
+
+.pliko-on-panel {
+  color: var(--on);
+  transition: color 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.pliko-price-label {
+  color: color-mix(in srgb, var(--on) 62%, transparent);
+  transition: color 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.pliko-plus-btn {
+  background-color: var(--plus);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.pliko-plus-btn:hover {
+  transform: scale(1.08);
+}
+
+.pliko-plus-btn:active {
+  transform: scale(0.98);
+}
+
+/* Arrow controls */
+.pliko-arrow-btn {
+  border: 1px solid var(--ink);
+  background-color: transparent;
+  color: var(--ink);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.pliko-arrow-btn:hover {
+  background-color: var(--ink);
+  color: var(--stage-bg);
+}
+
+/* Back button */
+.pliko-back-btn {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background-color: transparent;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pliko-back-btn:hover {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Configurator tabs & tiles */
+.pliko-tab-btn {
+  background-color: #FFFFFF;
+  border: 1px solid #DFE3EC;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.pliko-tab-btn[aria-selected="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.pliko-tab-btn:not([aria-selected="true"]):hover {
+  border-color: var(--accent);
+}
+
+.pliko-tile-btn {
+  background-color: #FFFFFF;
+  border: 1px solid #E4E7EE;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.pliko-tile-btn[aria-checked="true"] {
+  background-color: var(--tint);
+  border-color: var(--tint);
+}
+
+.pliko-tile-btn:not([aria-checked="true"]):hover {
+  border-color: #C5CBD9;
+}
+
+/* Nav links */
+.pliko-nav-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.pliko-nav-link:hover {
+  opacity: 0.65;
+}
+
+.pliko-nav-inv {
+  color: var(--on);
+}
+
+/* Clickable bike products in row */
+.pliko-bike-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.pliko-bike-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+}
+
+.pliko-bike-btn[data-clickable="true"]:hover .pliko-bike-inner {
+  transform: scale(1.035) translateY(-4px);
+}
+
+/* Initial states for imperative RAF animations */
+.pliko-anim-hidden {
+  opacity: 0;
+}
+
+.pliko-nav-hidden {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+/* Accessible focus ring */
+.pliko-stage button:focus-visible,
+.pliko-stage [role="button"]:focus-visible,
+.pliko-stage [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pliko-panel,
+  .pliko-watermark,
+  .pliko-on-panel,
+  .pliko-price-label,
+  .pliko-plus-btn,
+  .pliko-arrow-btn,
+  .pliko-back-btn,
+  .pliko-tab-btn,
+  .pliko-tile-btn,
+  .pliko-nav-link,
+  .pliko-bike-inner {
+    transition: none !important;
+  }
+  .pliko-plus-btn:hover,
+  .pliko-bike-btn[data-clickable="true"]:hover .pliko-bike-inner {
+    transform: none !important;
+  }
+}
